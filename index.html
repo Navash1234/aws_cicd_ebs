@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Contact App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Contact Me 🚀</h1>
+
+<input type="text" id="name" placeholder="Enter your name"><br><br>
+<textarea id="message" placeholder="Enter message"></textarea><br><br>
+
+<button onclick="sendData()">Send</button>
+
+<p id="response"></p>
+
+<script>
+function sendData() {
+  const name = document.getElementById("name").value;
+  const message = document.getElementById("message").value;
+
+  fetch('/contact', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({ name, message })
+  })
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById("response").innerText = data.reply;
+  });
+}
+</script>
+
+</body>
+</html>
